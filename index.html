@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mohammed Jubair portfolio</title>
+<meta name="claude:search" content="Personal portfolio of Mohammed Jubair, a freelancer in data, design and translation. Shows services, projects, work experience, education and contact details. Burgundy and navy with diagonal tie stripes around a portrait. Also called a CV site or resume page.">
+<meta name="description" content="Mohammed Jubair: data analysis, graphic design, social media and English to Rohingya translation.">
+<meta property="og:title" content="Mohammed Jubair">
+<meta property="og:description" content="Data analysis, graphic design, social media and English to Rohingya translation.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#180d14);--ink:light-dark(#1d1420,#f8eef2);--mute:light-dark(#5d4f5b,#c9b6c0);--line:light-dark(#e2d5db,#46303c);--wine:#6b1736;--navy:#1b2748;--sky:#a9c8ff;--link:light-dark(#8a1c45,#ffb0c8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}
+h1,h2{font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,52px)}h2{font-size:clamp(32px,4.4vw,42px)}h3{font-size:20px;line-height:1.25}
+p{max-width:64ch;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:4px}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.band{padding:clamp(52px,7vw,92px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.wine{background:var(--wine);color:#fff}.navy{background:var(--navy);color:#fff}
+.wine a,.navy a{color:inherit}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border:2px solid #fff;border-radius:6px;color:#fff;font-weight:600;text-decoration:none}
+.btn.full{background:#fff;color:var(--wine)}
+.btn:hover{background:var(--sky);border-color:var(--sky);color:var(--navy)}
+
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:0 max(5vw,16px)}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:60px}
+header a{color:#fff;text-decoration:none;font-weight:600;padding:12px 0;white-space:nowrap}
+header a:hover{text-decoration:underline}
+nav{display:flex;align-items:center;gap:22px}
+#theme{width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center}
+
+.hero{display:grid;grid-template-columns:1.15fr 1fr;background:var(--wine);color:#fff}
+.hero>div:first-child{padding:clamp(48px,6vw,88px) clamp(24px,4vw,64px) clamp(48px,6vw,88px) max(5vw,16px,calc((100vw - 1240px)/2))}
+.hero p{margin-top:20px;font-size:18px;max-width:50ch}
+.role{font-weight:600;color:var(--sky)}
+.tie{display:grid;place-items:end center;padding:48px 24px 0;background:repeating-linear-gradient(125deg,#1b2748 0 54px,#6b1736 54px 60px,#a9c8ff 60px 66px,#6b1736 66px 72px,#1b2748 72px 90px,#8a2a4d 90px 132px)}
+.tie img{width:min(330px,78%);background:#fff;border-radius:10px 10px 0 0}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.stats b{display:block;font-size:clamp(38px,5vw,56px);font-weight:800;line-height:1}
+.navy.slim{padding-block:34px}
+
+.list{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px;margin-top:36px}
+.list div{padding:20px 0;border-top:1px solid var(--line)}
+.list p,.job p{color:var(--mute);margin-top:4px}
+
+.works{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;margin-top:36px}
+.works article{display:flex;flex-direction:column}
+.works img,.cover{width:100%;height:clamp(210px,28vw,360px);object-fit:cover;border-radius:10px;margin-bottom:18px}
+.cover{background:var(--sky);overflow:hidden}
+.cover svg{display:block;width:100%;height:100%}
+.works p{margin:8px 0 12px}
+
+.job{display:grid;grid-template-columns:190px 1fr;gap:4px 40px;padding:24px 0;border-top:1px solid var(--line)}
+.job time{font-weight:600;color:var(--link)}
+.jobs{margin-top:36px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px 64px}
+.two ul{list-style:none;padding:0;margin-top:24px}
+.two li{padding:16px 0;border-top:1px solid rgb(255 255 255/.28)}
+.two li span{display:block;color:#dbe4fb}
+.tags{margin-top:36px}
+.mail{display:inline-block;margin-top:22px;font-size:clamp(20px,3.6vw,34px);font-weight:800;overflow-wrap:anywhere}
+footer{background:var(--navy);color:#fff;padding:22px max(5vw,16px);font-size:15px}
+@media(max-width:820px){
+ nav a{display:none}nav a:last-of-type{display:block}
+ .hero,.works,.two,.list{grid-template-columns:minmax(0,1fr)}
+ .hero>div:first-child{padding:40px max(5vw,16px)}
+ .tie{padding-top:32px}.tie img{width:230px}
+ .stats{grid-template-columns:1fr 1fr}.job{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="#top">Mohammed Jubair</a>
+<nav aria-label="Main"><a href="#services">Services</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a>
+<button id="theme" aria-label="Switch light or dark theme"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 2a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></nav></div></header>
+
+<main id="top">
+<section class="hero"><div>
+<h1 id="name"></h1>
+<p class="role" id="role"></p>
+<p id="bio"></p>
+<div class="row"><a class="btn full" href="#contact">Contact me</a><a class="btn" id="cv">Download CV</a></div></div>
+<div class="tie"><img id="photo" width="309" height="410"></div></section>
+
+<section class="band navy slim"><div class="in stats" id="stats"></div></section>
+
+<section class="band" id="services"><div class="in"><h2>What I can do for you</h2>
+<div class="list" id="sv"></div>
+<p class="tags"><strong>Also experienced in:</strong> <span id="sk"></span></p></div></section>
+
+<section class="band wine" id="work"><div class="in"><h2>Projects</h2><div class="works" id="wk"></div></div></section>
+
+<section class="band" id="experience"><div class="in"><h2>Work experience</h2><div class="jobs" id="ex"></div></div></section>
+
+<section class="band navy" id="education"><div class="in two">
+<div><h2>Education</h2><ul id="ed"></ul></div>
+<div><h2>Certificates</h2><ul id="ce"></ul></div></div></section>
+
+<section class="band wine" id="contact"><div class="in"><h2>Have a project in mind?</h2>
+<p style="margin-top:16px">Send me an email with what you need and when you need it. References are available on request.</p>
+<a class="mail" id="mail"></a>
+<div class="row" id="so"></div></div></section>
+</main>
+<footer><div class="in" id="ft"></div></footer>
+
+<script>
+/* ============ EDIT ONLY THIS BLOCK: everything on the site updates automatically ============ */
+const DATA = {
+  name: "Mohammed Jubair",
+  role: "Data analyst, graphic designer and translator",
+  bio: "I help people with data, design, social media and English ⇄ Rohingya translation. My background is in education, community development and humanitarian work.",
+  photo: "assets/images/profile.jpg",
+  cv: "assets/cv/Mohammed_Jubair_Resume.pdf", // Public copy: keep your address, phone and referees' contacts out of this file
+  email: "pcrc.mdjubair@gmail.com",
+  location: "Bangladesh",
+  stats: [["3+","years of experience"],["3","organizations"],["4","languages"],["3","certificates"]],
+  services: [
+    ["Graphic design","Logos, social media posts, banners and branded visuals."],
+    ["Data analysis and annotation","Clean data, clear insights and accurate annotation."],
+    ["Social media management","Content planning, posting and community handling."],
+    ["Digital marketing","Campaigns and ads planned around your audience."],
+    ["Promotional videos","Reels, ads and brand videos."],
+    ["English ⇄ Rohingya translation","Accurate, culturally aware translation for documents and media."],
+    ["Transcription","Audio and video transcripts in English and Rohingya."],
+    ["ICT and English training support","Classroom support, learning materials and IELTS preparation help."]
+  ],
+  skills: ["MS Office","Management","Leadership","Critical thinking","Community health work"],
+  languages: ["English","Rohingya","Burmese","Bangla"],
+  projects: [
+    // ["Title","Description","Link","Link text","Picture (leave empty for the drawn cover)"],
+    ["Bright Path","A free learning website in simple English, with 132 short lessons and stories across 11 units.","https://zawmyaw.github.io/website/","Open Bright Path","assets/images/bright-path.jpg"],
+    ["Growth & Design Journal","Practical guides on digital marketing, social media, graphic design and video editing.","https://zawmyaw.github.io/Blog-Website/","Read the blog",""]
+  ],
+  experience: [
+    // ["Job title","Organization","Dates","Short description"],
+    ["Assistant Trainer, Advanced ICT","Center For Natural Resource Studies (CNRS)","Jan 2025 – 2026","Assisted the trainer in delivering ICT lessons, supported students in practical sessions, managed classroom activities and gave technical guidance."],
+    ["Assistant Trainer, IELTS Preparation","Center For Natural Resource Studies (CNRS)","Jan 2024 – Dec 2025","Supported training, participant coordination and documentation; prepared learning materials and helped students improve their English."],
+    ["Assistant Monitor Officer (AMO)","Save the Children","Jan 2024 – Dec 2024","Monitored programme activities, maintained attendance and beneficiary records, prepared reports and coordinated with staff."],
+    ["School Teacher","Community Development Centre (CODEC)","Jan 2023 – Dec 2023","Taught classes, prepared lesson plans, assessed student progress and maintained attendance records."]
+  ],
+  education: [
+    ["Secondary School Certificate (SSC)","Shine-Star Model Private Academy, 2016 – 2022"],
+    ["Basic and Advanced Computer Course","UNHCR-CODEC EPRC Project, 2020 – 2022"]
+  ],
+  certificates: [
+    // Add a link to the file as a third item: ["Title","Issuer, year","assets/certificates/cert1.pdf"],
+    ["Community Health Work (CHW), Level 1","Certified"],
+    ["Basic and Advanced Computer Skills","UNHCR-CODEC EPRC Project, 2020 – 2022"],
+    ["IELTS General Training","Certified"]
+  ],
+  socials: [
+    // Add your own profile links: ["Facebook","https://facebook.com/your-name"],
+    ["GitHub","https://github.com/zawmyaw"]
+  ]
+};
+/* =========================================================================================== */
+{
+const $=id=>document.getElementById(id),D=DATA;
+const e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fill=(id,list,fn)=>$(id).innerHTML=list.map(fn).join('');
+const cover=`<div class="cover"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="70" y="52" width="260" height="260" rx="8" fill="#fff"/><rect x="94" y="78" width="150" height="18" fill="#1b2748"/><rect x="94" y="112" width="212" height="84" fill="#6b1736"/><path d="M110 182C150 100 190 190 220 150S270 122 290 126" fill="none" stroke="#a9c8ff" stroke-width="6" stroke-linecap="round"/><path d="M94 218h212M94 238h212M94 258h140" stroke="#b9bfd0" stroke-width="7"/></svg></div>`;
+$('name').textContent=D.name;$('role').textContent=D.role;$('bio').textContent=D.bio;
+$('photo').src=D.photo;$('photo').alt='Portrait of '+D.name;
+if(D.cv)$('cv').href=D.cv;else{$('cv').href='#work';$('cv').textContent='See my projects'}$('mail').href='mailto:'+D.email;$('mail').textContent=D.email;
+$('sk').textContent=D.skills.join(', ')+'. I speak '+D.languages.slice(0,-1).join(', ')+' and '+D.languages.at(-1)+'.';
+fill('stats',D.stats,s=>`<div><b>${e(s[0])}</b>${e(s[1])}</div>`);
+fill('sv',D.services,s=>`<div><h3>${e(s[0])}</h3><p>${e(s[1])}</p></div>`);
+fill('wk',D.projects,p=>`<article>${p[4]?`<img src="${e(p[4])}" alt="">`:cover}<h3>${e(p[0])}</h3><p>${e(p[1])}</p><a href="${e(p[2])}"><strong>${e(p[3])}</strong></a></article>`);
+fill('ex',D.experience,j=>`<div class="job"><time>${e(j[2])}</time><div><h3>${e(j[0])}</h3><strong>${e(j[1])}</strong><p>${e(j[3])}</p></div></div>`);
+fill('ed',D.education,x=>`<li><strong>${e(x[0])}</strong><span>${e(x[1])}</span></li>`);
+fill('ce',D.certificates,x=>`<li><strong>${x[2]?`<a href="${e(x[2])}">${e(x[0])}</a>`:e(x[0])}</strong><span>${e(x[1])}</span></li>`);
+fill('so',D.socials,s=>`<a class="btn" href="${e(s[1])}">${e(s[0])}</a>`);
+$('ft').textContent='© '+new Date().getFullYear()+' '+D.name+', '+D.location;
+const root=document.documentElement;
+try{const t=localStorage.getItem('theme');if(t)root.dataset.theme=t}catch{}
+$('theme').onclick=()=>{const now=root.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');root.dataset.theme=now==='dark'?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch{}};
+}
+</script>
+</body>
+</html>
