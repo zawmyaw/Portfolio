@@ -105,7 +105,19 @@ footer{padding:10px 0 44px;text-align:center;font-size:15px;color:var(--mute)}
  nav a{padding:10px 12px;font-size:14px}nav a.opt{display:none}
  .hero{padding-top:104px}
 }
-@media(prefers-reduced-motion:no-preference){.star{animation:tw 4s ease-in-out infinite alternate}.star:nth-of-type(even){animation-delay:-2s}@keyframes tw{from{opacity:.35}to{opacity:1}}}
+.still{display:none;position:absolute;z-index:1;right:16px;bottom:12px;min-height:36px;padding:4px 14px;border:1px solid var(--line);border-radius:99px;background:rgb(8 24 34/.7);color:var(--mute);font:600 13px/1 Manrope,"Segoe UI",sans-serif;cursor:pointer}
+.still:hover{color:#fff;border-color:var(--mint)}
+@media(prefers-reduced-motion:no-preference){
+ .still{display:block}
+ .star{animation:tw 4s ease-in-out infinite alternate}
+ .orb{transform-origin:640px 390px;animation:turn 60s linear infinite}
+ .spin{animation:turn 30s linear infinite}
+ .drift{animation:drift 9s ease-in-out infinite alternate}
+ .paused .sky *{animation-play-state:paused}
+}
+@keyframes tw{from{opacity:.35}to{opacity:1}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes drift{from{transform:translate(-10px,16px)}to{transform:translate(12px,-22px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -116,8 +128,10 @@ footer{padding:10px 0 44px;text-align:center;font-size:15px;color:var(--mute)}
 <section class="hero">
 <svg class="sky" viewBox="0 0 1280 760" aria-hidden="true"><defs><path id="st" d="M0-50C4-10 10-4 50 0 10 4 4 10 0 50-4 10-10 4-50 0-10-4-4-10 0-50z"/></defs>
 <g fill="none" stroke="#9fe0d0" stroke-opacity=".09"><circle cx="640" cy="390" r="310"/><circle cx="640" cy="390" r="412"/><circle cx="640" cy="390" r="514"/><circle cx="640" cy="390" r="616"/></g>
-<g fill="#5effb5"><use class="star" href="#st" transform="translate(110 322) scale(.44)"/><use class="star" href="#st" transform="translate(1150 560) rotate(8)"/><use class="star" href="#st" transform="translate(222 150) scale(.18)"/><circle cx="950" cy="156" r="8" opacity=".7"/><circle cx="262" cy="338" r="3"/><circle cx="1000" cy="206" r="3"/></g>
-<g fill="#9fe0d0" opacity=".25"><use href="#st" transform="translate(386 220) rotate(40) scale(.26)"/><use href="#st" transform="translate(1086 372) rotate(20) scale(.36)"/></g></svg>
+<g fill="#5effb5" opacity=".75"><g class="orb" style="animation-duration:50s;animation-direction:normal"><circle cx="931" cy="496" r="4"/><circle cx="534" cy="681" r="4"/><circle cx="349" cy="284" r="4"/><circle cx="746" cy="99" r="4"/></g><g class="orb" style="animation-duration:70s;animation-direction:reverse"><circle cx="1052" cy="390" r="4"/><circle cx="640" cy="802" r="4"/><circle cx="228" cy="390" r="4"/><circle cx="640" cy="-22" r="4"/></g><g class="orb" style="animation-duration:90s;animation-direction:normal"><circle cx="1003" cy="753" r="4"/><circle cx="144" cy="523" r="4"/><circle cx="773" cy="-106" r="4"/></g><g class="orb" style="animation-duration:110s;animation-direction:reverse"><circle cx="747" cy="997" r="4"/><circle cx="61" cy="179" r="4"/><circle cx="1112" cy="-6" r="4"/></g></g>
+<g fill="#5effb5"><g transform="translate(110 322)"><g class="drift" style="animation-duration:9s"><g class="spin" style="animation-duration:27s"><use class="star" href="#st" transform="scale(.44)"/></g></g></g><g transform="translate(1150 560)"><g class="drift" style="animation-duration:13s"><g class="spin" style="animation-duration:39s"><use class="star" href="#st" transform="scale(1)"/></g></g></g><g transform="translate(222 150)"><g class="drift" style="animation-duration:7s"><g class="spin" style="animation-duration:21s"><use class="star" href="#st" transform="scale(.18)"/></g></g></g><g transform="translate(430 650)"><g class="drift" style="animation-duration:8s"><g class="spin" style="animation-duration:24s"><use class="star" href="#st" transform="scale(.12)"/></g></g></g><g transform="translate(800 130)"><g class="drift" style="animation-duration:10s"><g class="spin" style="animation-duration:30s"><use class="star" href="#st" transform="scale(.14)"/></g></g></g></g>
+<g fill="#9fe0d0" opacity=".25"><g transform="translate(386 220)"><g class="drift" style="animation-duration:11s"><g class="spin" style="animation-duration:33s"><use class="" href="#st" transform="scale(.26)"/></g></g></g><g transform="translate(1086 372)"><g class="drift" style="animation-duration:12s"><g class="spin" style="animation-duration:36s"><use class="" href="#st" transform="scale(.36)"/></g></g></g></g></svg>
+<button class="still" id="still" type="button">Pause motion</button>
 <div class="in">
 <div class="face"><img id="face" width="960" height="1280" alt=""></div>
 <div><span class="open" id="open"></span></div>
@@ -234,6 +248,7 @@ fill('sk',D.skills,s=>`<li>${e(s)}</li>`);
 fill('ex',D.experience,j=>`<div class="job"><time>${e(j[2])}</time><div><h3>${e(j[0])}</h3><strong>${e(j[1])}</strong><p>${e(j[3])}</p></div></div>`);
 fill('ed',D.education,item);fill('ce',D.certificates,item);
 fill('so',D.socials,s=>`<a class="btn" href="${e(s[1])}">${e(s[0])}</a>`);
+$('still').onclick=ev=>{const p=document.querySelector('.hero').classList.toggle('paused');ev.currentTarget.textContent=p?'Play motion':'Pause motion'};
 $('ft').textContent='© '+new Date().getFullYear()+' '+D.name+', '+D.location;
 }
 </script>
