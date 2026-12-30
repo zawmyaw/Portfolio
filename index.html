@@ -85,7 +85,7 @@ nav a:last-child{background:#fff;color:#07151d}nav a:last-child:hover{background
 .photo{justify-self:center;width:min(290px,76%);padding:14px 14px 0;background:#f4f5f4;rotate:7deg;box-shadow:0 24px 60px rgb(0 0 0/.4)}
 .photo img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 40%}
 .photo span{display:block;padding:14px 0 18px;text-align:center;color:#07151d;font-family:var(--serif)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:64px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:64px;align-items:start}
 .box h3{font:400 25px/1.3 var(--serif)}
 .box li{padding:14px 0;border-top:1px solid var(--line)}.box li:first-child{margin-top:18px}.box li span{display:block}
 
@@ -152,13 +152,13 @@ const DATA = {
   name: "Mohammed Jubair",
   role: "Interpreter, translator, data analyst and graphic designer",
   bio: "I help people with data, design, social media and English ⇄ Rohingya interpreting and translation. My background is in education, community development and humanitarian work.",
-  about: "I spent my first working years teaching, training and supporting community programmes with CODEC, Save the Children and CNRS. Now I work as a freelancer and make free learning tools for the web too.",
+  about: "I spent my first working years teaching, training and supporting community programmes with CODEC, Save the Children and CNRS, where I still work as an assistant ICT trainer. I am also studying Computer Science online at the University of the People, taking freelance work and making free learning tools for the web.",
   available: "Available for freelance work",
   photo: "assets/images/profile.jpg",
   cv: "assets/cv/Mohammed_Jubair_Resume.pdf", // Public copy: keep your address, phone and referees' contacts out of this file
   email: "pcrc.mdjubair@gmail.com",
   location: "Bangladesh",
-  stats: [["3+","years of experience"],["3","organizations"],["4","languages"],["3","certificates"]],
+  stats: [["3+","years of experience"],["3","organizations"],["4","languages"],["11","certificates"]],
   services: [
     ["English ⇄ Rohingya interpreting","Spoken interpreting, remote or in person."],
     ["Graphic design","Logos, social media posts, banners and branded visuals."],
@@ -171,7 +171,7 @@ const DATA = {
     ["Transcription","Audio and video transcripts in English and Rohingya."],
     ["ICT and English training support","Classroom support, learning materials and IELTS preparation help."]
   ],
-  skills: ["Research","Networking","MS Office","Management","Leadership","Critical thinking","Community health work"],
+  skills: ["Research","Networking","MS Office","Google Docs","HubSpot basics","ClickUp basics","Management","Leadership","Critical thinking","Community health work"],
   languages: ["English","Rohingya","Burmese","Bangla"],
   projects: [
     // ["Title","Description","Link","Link text","Picture (leave empty for the drawn cover)","Small label"],
@@ -180,20 +180,30 @@ const DATA = {
   ],
   experience: [
     // ["Job title","Organization","Dates","Short description"],
-    ["Assistant Trainer, Advanced ICT","Center For Natural Resource Studies (CNRS)","Jan 2025 – 2026","Assisted the trainer in delivering ICT lessons, supported students in practical sessions, managed classroom activities and gave technical guidance."],
+    ["Assistant Trainer, Advanced ICT","Center For Natural Resource Studies (CNRS)","Jan 2025 – present","Assisted the trainer in delivering ICT lessons, supported students in practical sessions, managed classroom activities and gave technical guidance."],
     ["Assistant Trainer, IELTS Preparation","Center For Natural Resource Studies (CNRS)","Jan 2024 – Dec 2025","Supported training, participant coordination and documentation; prepared learning materials and helped students improve their English."],
     ["Assistant Monitor Officer (AMO)","Save the Children","Jan 2024 – Dec 2024","Monitored programme activities, maintained attendance and beneficiary records, prepared reports and coordinated with staff."],
     ["School Teacher","Community Development Centre (CODEC)","Jan 2023 – Dec 2023","Taught classes, prepared lesson plans, assessed student progress and maintained attendance records."]
   ],
   education: [
-    ["Secondary School Certificate (SSC)","Shine-Star Model Private Academy, 2016 – 2022"],
+    ["Computer Science (in progress)","University of the People (UoPeople), Sep 2026 – present"],
+    ["RhEAP Program for Higher Education","Oct 2026 – present"],
+    ["Secondary School Certificate (SSC)","Shine-Star Model Private Academy, 2017 – 2022"],
     ["Basic and Advanced Computer Course","UNHCR-CODEC EPRC Project, 2020 – 2022"]
   ],
   certificates: [
     // Add a link to the file as a third item: ["Title","Issuer, year","assets/certificates/cert1.pdf"],
-    ["Community Health Work (CHW), Level 1","Certified"],
+    ["Community Health Worker (CHW), Level 1",""],
     ["Basic and Advanced Computer Skills","UNHCR-CODEC EPRC Project, 2020 – 2022"],
-    ["IELTS General Training","Certified"]
+    ["IELTS General Training",""],
+    ["EF SET Certificate",""],
+    ["Matriculation Passed Certificate",""],
+    ["SSC Certificate",""],
+    ["A Complete Guide to Game Design",""],
+    ["Mastering Game Programming",""],
+    ["Introduction to CRM with HubSpot",""],
+    ["Introduction to Google Docs",""],
+    ["Introduction to Project Management with ClickUp",""]
   ],
   socials: [
     // Add your own profile links: ["Facebook","https://facebook.com/your-name"],
@@ -210,7 +220,7 @@ const e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const fill=(id,list,fn)=>$(id).innerHTML=list.map(fn).join('');
 const star='<svg viewBox="-50 -50 100 100" aria-hidden="true"><path fill="#7ff0bd" d="M0-50C4-10 10-4 50 0 10 4 4 10 0 50-4 10-10 4-50 0-10-4-4-10 0-50z"/></svg>';
 const cover='<svg viewBox="0 0 520 330" preserveAspectRatio="xMinYMin slice" aria-hidden="true"><rect width="520" height="330" fill="#eefaf3"/><rect x="36" y="36" width="230" height="24" rx="4" fill="#0b2a2e"/><rect x="36" y="74" width="150" height="12" rx="4" fill="#9db8b2"/><rect x="36" y="110" width="448" height="130" rx="12" fill="#12423d"/><path d="M62 214C122 90 178 226 226 168S310 132 352 150 420 128 458 134" fill="none" stroke="#5effb5" stroke-width="7" stroke-linecap="round"/><path d="M36 266h448M36 290h448M36 314h290" stroke="#c3d6d0" stroke-width="9"/></svg>';
-const item=x=>`<li><strong>${x[2]?`<a href="${e(x[2])}">${e(x[0])}</a>`:e(x[0])}</strong><span>${e(x[1])}</span></li>`;
+const item=x=>`<li><strong>${x[2]?`<a href="${e(x[2])}">${e(x[0])}</a>`:e(x[0])}</strong>${x[1]?`<span>${e(x[1])}</span>`:""}</li>`;
 for(const k of ['name','role','bio'])$(k).textContent=D[k];
 $('open').textContent=D.available;$('ab').textContent=D.about;$('cap').textContent=D.name;
 $('face').src=$('photo').src=D.photo;$('photo').alt='Portrait of '+D.name;
