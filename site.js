@@ -22,7 +22,8 @@ $('still').onclick=ev=>{const p=document.querySelector('.hero').classList.toggle
 if($('photo')){$('ab').textContent=D.about;$('cap').textContent=D.name;$('photo').src=D.photo;$('photo').alt='Portrait of '+D.name}
 if($('mail')){$('mail').href='mailto:'+D.email;$('mail').textContent=D.email}
 fill('stats',D.stats,s=>`<div><b>${e(s[0])}</b>${e(s[1])}</div>`);
-fill('wk',D.projects,p=>`<article class="work"><div><p class="eye">${e(p[5]||'Project')}</p><h3>${e(p[0])}</h3><p>${e(p[1])}</p><a class="btn full" href="${e(p[2])}">${e(p[3])} <span aria-hidden="true">↗</span></a></div><div class="win"><div class="bar"><i></i><i></i><i></i></div>${p[4]?`<img src="${e(p[4])}" alt="" loading="lazy">`:cover}</div></article>`);
+const card=p=>`<article class="work"><div><p class="eye">${e(p[5]||'Project')}</p><h3>${e(p[0])}</h3><p>${e(p[1])}</p><a class="btn full" href="${e(p[2])}">${e(p[3])} <span aria-hidden="true">↗</span></a></div><div class="win"><div class="bar"><i></i><i></i><i></i></div>${p[4]?`<img src="${e(p[4])}" alt="" loading="lazy">`:cover}</div></article>`;
+fill('wk',D.projects,card);fill('rs',D.research,card);
 const shelves=[['books','Books'],['history','History'],['photos','Photos and pictures'],['videos','Educational videos']].filter(([k])=>D.library[k].length);
 fill('lib',shelves,([k,h])=>`<div class="shelf${D.library[k].length>1?'':' one'}"><h3>${h}</h3><ul class="${k}">${D.library[k].map(x=>{
   const link=x[2]||(k==='photos'?x[3]:''),tag=link?'a':'div';

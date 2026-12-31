@@ -32,6 +32,10 @@ const DATA = {
     ["Bright Path","A free learning website in simple English, with 132 short lessons and stories across 11 units.","https://zawmyaw.github.io/website/","Open Bright Path","assets/images/bright-path.jpg","Learning website"],
     ["Growth & Design Journal","Practical guides on digital marketing, social media, graphic design and video editing.","https://zawmyaw.github.io/Blog-Website/","Read the blog","","Blog"]
   ],
+  // Research papers: same order as projects
+  research: [
+    ["From Exclusion to Genocide to Exile: The Rohingya in Myanmar and Bangladesh","A review of court and UN documents, reports and studies about the Rohingya crisis. Published on Zenodo in 2026 as a preprint, so it is not peer reviewed. Written with the help of AI.","https://doi.org/10.5281/zenodo.25841338","Read the paper","assets/images/rohingya-paper.png","Research paper"]
+  ],
   // Library: a group with no items stays hidden, and the whole part is hidden until something is added.
   // ["Title","Writer or short description","Link","Picture (may be empty)"]. Only add files you made or have permission to share.
   library: {
