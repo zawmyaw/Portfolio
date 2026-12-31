@@ -113,6 +113,8 @@ const DATA = {
     // Add your own profile links: ["Facebook","https://facebook.com/your-name"],
     ["zawmyaw.github.io/Portfolio","https://zawmyaw.github.io/Portfolio/"],
     ["LinkedIn","https://www.linkedin.com/in/zawmyaw/"],
+    ["Google Scholar","https://scholar.google.com/citations?user=4rw3c_cAAAAJ"],
+    ["My paper on Zenodo","https://doi.org/10.5281/zenodo.25841338"],
     ["YouTube","https://www.youtube.com/@risewithjubair70"],
     ["Facebook","https://www.facebook.com/zawmyawnyi"],
     ["Instagram","https://www.instagram.com/zaw_myaw/"],
