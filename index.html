@@ -10,7 +10,9 @@
 <meta name="theme-color" content="#081822">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Young+Serif&display=swap">
 <!-- Design style based on "Personalfolio Portfolio Template" by Sunal Sood and Shashi K. (CC BY 4.0), rebuilt and changed:
-     https://www.figma.com/community/file/1297484254996536416 -->
+     https://www.figma.com/community/file/1297484254996536416
+     Winding road in "Work experience" based on "Timeline Coding Template" by llo7d (CC BY 4.0), rebuilt and changed:
+     https://www.figma.com/community/file/1262167037293882616 -->
 <style>
 :root{color-scheme:dark;--bg:#081822;--deep:#04121a;--card:#0b1f2a;--line:rgb(255 255 255/.11);--ink:#fff;--mute:#a9b8bf;--mint:#5effb5;--lime:#c5f79b;--sea:#7fd0bd;--serif:"Young Serif",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
@@ -67,7 +69,7 @@ nav a:last-child{background:#fff;color:#07151d}nav a:last-child:hover{background
 
 .bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .bento>div,.box{border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,var(--card),#071620);padding:28px}
-.bento p,.box span,.job p{color:var(--mute)}
+.bento p,.box span,.stop p{color:var(--mute)}
 .bento>div{display:flex;flex-direction:column;justify-content:flex-end;min-height:190px}
 .bento>div:first-child,.bento>div:last-child{grid-column:span 2}
 .bento>div:first-child{background:radial-gradient(90% 130% at 100% 0,#1f5a4d,transparent 70%),var(--card)}
@@ -76,9 +78,15 @@ nav a:last-child{background:#fff;color:#07151d}nav a:last-child:hover{background
 .bento .pills{margin-bottom:auto;padding-bottom:28px}
 .also{margin-top:36px;text-align:center}.also .pills{justify-content:center;margin-top:16px}
 
-.job{display:grid;grid-template-columns:190px 1fr;gap:4px 32px;padding:28px 0;border-top:1px solid var(--line)}
-.job time{color:var(--sea);font-weight:700}
-.job strong{font-weight:600}.job p{margin-top:6px;max-width:66ch}
+.road{position:relative}
+.road>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.road path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.road ol{position:relative;list-style:none;margin:0;padding:0}
+.stop{width:32.5%;padding:22px 24px;border:1px solid rgb(0 191 255/.28);border-radius:14px;background:linear-gradient(120deg,#1c2a33,#143a4b)}
+.stop+.stop{margin-top:-14px}.stop:nth-child(odd){margin-left:67.5%}
+.stop time{display:block;margin-bottom:6px;color:#4fd0ff;font-weight:700}
+.stop strong{font-weight:600}.stop p{margin-top:6px}
+.stop.next{border-color:rgb(0 160 160/.5);border-style:dashed;background:#0b2329}.stop.next time{color:#5cc9c4}
 
 .about{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center}
 .about p:not(.eye){margin-top:18px;color:var(--mute);max-width:56ch}
@@ -97,7 +105,7 @@ footer{padding:10px 0 44px;text-align:center;font-size:15px;color:var(--mute)}
 @media(max-width:820px){
  .work,.about,.two{grid-template-columns:minmax(0,1fr)}
  .work{padding-left:24px;gap:0}.work>div:first-child{padding:36px 24px 30px 0}.win img,.win svg{height:220px}
- .bento{grid-template-columns:1fr 1fr}.job{grid-template-columns:minmax(0,1fr)}
+ .bento{grid-template-columns:1fr 1fr}.stop,.stop:nth-child(odd){width:auto;margin-left:84px}.stop+.stop{margin-top:26px}
  .stats{grid-template-columns:1fr 1fr;margin-top:48px}
 }
 @media(max-width:560px){
@@ -148,7 +156,7 @@ footer{padding:10px 0 44px;text-align:center;font-size:15px;color:var(--mute)}
 <div class="bento" id="sv"></div>
 <div class="also"><h3>Also experienced in</h3><ul class="pills" id="sk"></ul></div></div></section>
 
-<section id="experience"><div class="in"><div class="head"><p class="eye">My journey</p><h2>Work experience</h2></div><div id="ex"></div></div></section>
+<section id="experience"><div class="in"><div class="head"><p class="eye">My journey</p><h2>Work experience</h2></div><div class="road" id="road"><svg aria-hidden="true"><path id="r0" stroke="#0b8a8c"/><path id="r1" stroke="#00bfff" stroke-opacity=".16" pathLength="1"/><path id="r2" stroke="#00bfff" pathLength="1"/><g id="pins"></g></svg><ol id="ex"></ol></div></div></section>
 
 <section id="about"><div class="in"><div class="about"><div><p class="eye">About me</p><h2>Know who I am</h2><p id="ab"></p></div>
 <div class="photo"><img id="photo" width="960" height="1280"><span id="cap"></span></div></div>
@@ -158,7 +166,7 @@ footer{padding:10px 0 44px;text-align:center;font-size:15px;color:var(--mute)}
 <p>Send me an email with what you need and when you need it. References are available on request.</p>
 <a class="mail" id="mail"></a><div class="row" id="so"></div></div></section>
 </main>
-<footer><div class="in"><p id="ft"></p><p>Design based on <a href="https://www.figma.com/community/file/1297484254996536416">Personalfolio</a> by Sunal Sood and Shashi K., <a style="white-space:nowrap" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, with changes</p></div></footer>
+<footer><div class="in"><p id="ft"></p><p>Design based on <a href="https://www.figma.com/community/file/1297484254996536416">Personalfolio</a> by Sunal Sood and Shashi K. and <a href="https://www.figma.com/community/file/1262167037293882616">Timeline Coding Template</a> by llo7d, <a style="white-space:nowrap" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, both with changes</p></div></footer>
 
 <script>
 /* ============ EDIT ONLY THIS BLOCK: everything on the site updates automatically ============ */
@@ -199,6 +207,8 @@ const DATA = {
     ["Assistant Monitor Officer (AMO)","Save the Children","Jan 2024 – Dec 2024","Monitored programme activities, maintained attendance and beneficiary records, prepared reports and coordinated with staff."],
     ["School Teacher","Community Development Centre (CODEC)","Jan 2023 – Dec 2023","Taught classes, prepared lesson plans, assessed student progress and maintained attendance records."]
   ],
+  // The last stop on the road, still ahead: ["Title","Organization","Label","Short description"]
+  next: ["Associate of Science in Computer Science","University of the People (UoPeople)","Next step","Studying online now, at the pre-degree stage."],
   education: [
     ["Associate of Science in Computer Science (in progress)","University of the People (UoPeople), pre-degree stage, Sep 2026 – present"],
     ["RhEAP Program for Higher Education","Oct 2026 – present"],
@@ -245,7 +255,28 @@ fill('stats',D.stats,s=>`<div><b>${e(s[0])}</b>${e(s[1])}</div>`);
 fill('wk',D.projects,p=>`<article class="work"><div><p class="eye">${e(p[5]||'Project')}</p><h3>${e(p[0])}</h3><p>${e(p[1])}</p><a class="btn full" href="${e(p[2])}">${e(p[3])} <span aria-hidden="true">↗</span></a></div><div class="win"><div class="bar"><i></i><i></i><i></i></div>${p[4]?`<img src="${e(p[4])}" alt="" loading="lazy">`:cover}</div></article>`);
 fill('sv',D.services,(s,i)=>`<div>${i?'':`<ul class="pills" aria-label="Languages I speak">${D.languages.map(l=>`<li>${e(l)}</li>`).join('')}</ul>`}<h3>${star}${e(s[0])}</h3><p>${e(s[1])}</p></div>`);
 fill('sk',D.skills,s=>`<li>${e(s)}</li>`);
-fill('ex',D.experience,j=>`<div class="job"><time>${e(j[2])}</time><div><h3>${e(j[0])}</h3><strong>${e(j[1])}</strong><p>${e(j[3])}</p></div></div>`);
+// Work experience as a winding road, oldest job first
+const stops=[...D.experience].reverse(),jobs=stops.length;if(D.next)stops.push(D.next);
+fill('ex',stops,(j,i)=>`<li class="stop${i<jobs?'':' next'}"><time>${e(j[2])}</time><h3>${e(j[0])}</h3><strong>${e(j[1])}</strong><p>${e(j[3])}</p></li>`);
+const road=$('road'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+const bend=(p,r)=>p.reduce((d,[x,y],i)=>{
+  if(!i)return`M${x} ${y}`;if(i===p.length-1)return d+`L${x} ${y}`;
+  const cut=([a,b])=>{const l=Math.hypot(a-x,b-y),k=Math.min(r,l/2)/l;return`${(x+(a-x)*k).toFixed(1)} ${(y+(b-y)*k).toFixed(1)}`};
+  return d+`L${cut(p[i-1])}Q${x} ${y} ${cut(p[i+1])}`},'');
+const light=()=>{const b=road.getBoundingClientRect(),k=calm.matches?1:Math.min(1,Math.max(0,(innerHeight*.72-b.top)/(road.lit||1)));
+  for(const id of ['r1','r2'])$(id).style.strokeDasharray=`${k} 2`};
+const draw=()=>{const w=road.clientWidth,big=innerWidth>820,u=big?w/1080:.24,mid=big?w/2:34,off=big?80*u:0,all=[],pins=[];let lit;
+  [...$('ex').children].forEach((li,i)=>{const s=i%2?-1:1,x=mid+s*off,y=li.offsetTop+(big?li.offsetHeight/2:52),v=big?1:.62;
+    if(!i)all.push([x-s*90*u,Math.min(0,y-150*v)]);
+    all.push([x+s*52*u,y-62*v],[x-s*72*u,y-30*v]);const pin=[x+s*14*u,y+2*v];
+    pins.push([...pin,i<jobs]);if(i===jobs-1){lit=[...all,pin];road.lit=pin[1]}
+    if(i<stops.length-1)all.push([x+s*100*u,y+34*v]);else all.push(pin)});
+  const r=big?46:12,W=big?17:8;
+  $('r0').setAttribute('d',bend(all,r));$('r0').setAttribute('stroke-width',W);
+  for(const [id,k] of [['r1',2.4],['r2',1]]){$(id).setAttribute('d',bend(lit,r));$(id).setAttribute('stroke-width',W*k)}
+  const h=big?30:18,q=big?8:5;
+  $('pins').innerHTML=pins.map(([x,y,on])=>`<path d="M${x} ${y}v${-h}" stroke="${on?'#fff':'#9fd8d6'}" stroke-width="3"/><circle cx="${x}" cy="${y-h}" r="${q}" fill="${on?'#fff':'#9fd8d6'}"/>`).join('');light()};
+new ResizeObserver(draw).observe(road);addEventListener('scroll',()=>requestAnimationFrame(light),{passive:true});calm.addEventListener('change',light);
 fill('ed',D.education,item);fill('ce',D.certificates,item);
 fill('so',D.socials,s=>`<a class="btn" href="${e(s[1])}">${e(s[0])}</a>`);
 $('still').onclick=ev=>{const p=document.querySelector('.hero').classList.toggle('paused');ev.currentTarget.textContent=p?'Play motion':'Pause motion'};
