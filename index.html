@@ -121,9 +121,12 @@ footer{padding:10px 0 44px;text-align:center;font-size:15px;color:var(--mute)}
  .bento{grid-template-columns:1fr 1fr}.stop,.stop:nth-child(odd){width:auto;margin-left:84px}.stop+.stop{margin-top:26px}
  .stats{grid-template-columns:1fr 1fr;margin-top:48px}
 }
+@media(max-width:760px){nav a{padding:10px 12px;font-size:14px}}
+@media(max-width:640px){nav a.opt{display:none}}
+@media(max-width:374px){nav{gap:0}nav a{padding:10px 9px}}
 @media(max-width:560px){
  .bento{grid-template-columns:minmax(0,1fr)}.bento>div{min-height:0}.bento>div:first-child,.bento>div:last-child{grid-column:auto}
- nav a{padding:10px 12px;font-size:14px}nav a.opt{display:none}.shelf.one{flex-basis:100%}.shelf.one .history .pic,.shelf.one .videos .pic{aspect-ratio:16/9}.shelf.one .history .pic{font-size:24px}.shelf ul{grid-template-columns:1fr 1fr;gap:12px}.shelf.one ul{grid-template-columns:minmax(0,1fr)}.shelf .txt{padding:12px 14px 16px}.shelf .pic{font-size:17px}.shelf .history,.shelf .videos{grid-template-columns:minmax(0,1fr)}
+ .shelf.one{flex-basis:100%}.shelf.one .history .pic,.shelf.one .videos .pic{aspect-ratio:16/9}.shelf.one .history .pic{font-size:24px}.shelf ul{grid-template-columns:1fr 1fr;gap:12px}.shelf.one ul{grid-template-columns:minmax(0,1fr)}.shelf .txt{padding:12px 14px 16px}.shelf .pic{font-size:17px}.shelf .history,.shelf .videos{grid-template-columns:minmax(0,1fr)}
  .hero{padding-top:104px}
 }
 .still{display:none;position:absolute;z-index:1;right:16px;bottom:12px;min-height:36px;padding:4px 14px;border:1px solid var(--line);border-radius:99px;background:rgb(8 24 34/.7);color:var(--mute);font:600 13px/1 Manrope,"Segoe UI",sans-serif;cursor:pointer}
