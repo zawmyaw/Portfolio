@@ -62,6 +62,8 @@ const DATA = {
       ["My Grammar Book: Class 10","20 lessons, 4 reviews and a final test. PDF, 104 pages","assets/library/grammar-class-10.pdf","assets/library/grammar-class-10-cover.jpg"],
       ["My Grammar Book: Class 11","20 lessons, 4 reviews and a final test. PDF, 104 pages","assets/library/grammar-class-11.pdf","assets/library/grammar-class-11-cover.jpg"],
       ["My Grammar Book: Class 12","20 lessons, 4 reviews and a final test. PDF, 104 pages","assets/library/grammar-class-12.pdf","assets/library/grammar-class-12-cover.jpg"],
+      ["Complete English Grammar","161 units from beginner to advanced, with practice and answers. PDF, 398 pages","assets/library/complete-english-grammar.pdf","assets/library/complete-english-grammar-cover.jpg"],
+      ["English Grammar Practice Book","161 units of exercises and 16 mixed tests, with answers. PDF, 286 pages","assets/library/grammar-practice-book.pdf","assets/library/grammar-practice-book-cover.jpg"],
       ["5000 Advanced English Words","Words from A to Z with meanings, synonyms and examples. PDF, 184 pages","assets/library/5000-advanced-english-words.pdf","assets/library/5000-advanced-english-words-cover.jpg"]
     ],
     history: [
