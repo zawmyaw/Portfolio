@@ -8,15 +8,15 @@ My personal website, with my services, projects, work experience, education and 
 
 - Works on phones and computers
 - Dark design with a floating menu
-- One HTML file, with no build step
+- Seven pages in plain HTML, with no build step
 
 ## Update the content
 
-Open `index.html` and find `EDIT ONLY THIS BLOCK`. Change the text there and the whole page updates.
+Open `data.js` and change the text there. Every page updates.
 
 ## Files
 
-- `index.html`: the whole website
+- `index.html`: the home page
 - `assets/images/`: the portrait and project pictures
 
 ## Contact
